@@ -18,6 +18,9 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import android.util.Log;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -25,18 +28,32 @@ import java.util.Locale;
 
 public class AddFlightActivity extends AppCompatActivity {
 
+    private static final String TAG = "AddFlightActivity";
     private Calendar departureDate = Calendar.getInstance();
     private Calendar arrivalDate = Calendar.getInstance();
     private Calendar departureTime = Calendar.getInstance();
     private Calendar arrivalTime = Calendar.getInstance();
     private SimpleDateFormat dateFormat = new SimpleDateFormat("d MMM, yyyy", Locale.getDefault());
     private SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm", Locale.getDefault());
+    
+    private DatabaseReference flightsRef;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_add_flight);
+
+        // Initialize Firebase with explicit database URL
+        try {
+            // Use the explicit database URL for your Realtime Database
+            FirebaseDatabase database = FirebaseDatabase.getInstance("https://flight007009-default-rtdb.firebaseio.com/");
+            flightsRef = database.getReference("flights");
+            Log.d(TAG, "Firebase initialized successfully. Database URL: " + database.getReference().toString());
+        } catch (Exception e) {
+            Log.e(TAG, "Error initializing Firebase: " + e.getMessage(), e);
+            Toast.makeText(this, "Firebase initialization error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.add_flight_root), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -45,11 +62,11 @@ public class AddFlightActivity extends AppCompatActivity {
         });
 
         setupBackButton();
-            setupLocationFields();
-            setupDateFields();
-            setupTimeFields();
-            setupAircraftSpinner();
-            setupSubmitButton();
+        setupLocationFields();
+        setupDateFields();
+        setupTimeFields();
+        setupAircraftSpinner();
+        setupSubmitButton();
     }
 
     private void setupBackButton() {
@@ -152,25 +169,73 @@ public class AddFlightActivity extends AppCompatActivity {
     private void setupSubmitButton() {
         MaterialButton submitButton = findViewById(R.id.btn_submit_flight);
         submitButton.setOnClickListener(v -> {
-
             AutoCompleteTextView fromField = findViewById(R.id.et_from);
             AutoCompleteTextView toField = findViewById(R.id.et_to);
             TextInputEditText flightNumberField = findViewById(R.id.et_flight_number);
             TextInputEditText priceField = findViewById(R.id.et_price);
+            TextInputEditText departureDateField = findViewById(R.id.et_departure_date);
+            TextInputEditText departureTimeField = findViewById(R.id.et_departure_time);
+            TextInputEditText arrivalDateField = findViewById(R.id.et_arrival_date);
+            TextInputEditText arrivalTimeField = findViewById(R.id.et_arrival_time);
             Spinner aircraftTypeSpinner = findViewById(R.id.spinner_aircraft);
             
             String from = fromField.getText() != null ? fromField.getText().toString().trim() : "";
             String to = toField.getText() != null ? toField.getText().toString().trim() : "";
             String flightNumber = flightNumberField.getText() != null ? flightNumberField.getText().toString().trim() : "";
             String price = priceField.getText() != null ? priceField.getText().toString().trim() : "";
+            String departureDate = departureDateField.getText() != null ? departureDateField.getText().toString().trim() : "";
+            String departureTime = departureTimeField.getText() != null ? departureTimeField.getText().toString().trim() : "";
+            String arrivalDate = arrivalDateField.getText() != null ? arrivalDateField.getText().toString().trim() : "";
+            String arrivalTime = arrivalTimeField.getText() != null ? arrivalTimeField.getText().toString().trim() : "";
+            String aircraftType = aircraftTypeSpinner.getSelectedItem() != null ? aircraftTypeSpinner.getSelectedItem().toString() : "";
             
-            if (from.isEmpty() || to.isEmpty() || flightNumber.isEmpty() || price.isEmpty()) {
+            if (from.isEmpty() || to.isEmpty() || flightNumber.isEmpty() || price.isEmpty() 
+                || departureDate.isEmpty() || departureTime.isEmpty() || arrivalDate.isEmpty() 
+                || arrivalTime.isEmpty() || aircraftType.isEmpty()) {
                 Toast.makeText(this, R.string.please_fill_all_fields, Toast.LENGTH_SHORT).show();
             } else {
-                Toast.makeText(this, R.string.flight_added_successfully, Toast.LENGTH_SHORT).show();
-                finish();
+                try {
+                    // Create FlightItem
+                    FlightItem flight = new FlightItem(flightNumber, from, to, departureDate, 
+                        departureTime, arrivalDate, arrivalTime, price, aircraftType);
+                    
+                    // Check if Firebase is initialized
+                    if (flightsRef == null) {
+                        Toast.makeText(this, "Firebase not initialized. Please check your connection.", Toast.LENGTH_LONG).show();
+                        Log.e(TAG, "flightsRef is null");
+                        return;
+                    }
+                    
+                    // Save to Firebase
+                    String key = flightsRef.push().getKey();
+                    if (key != null) {
+                        flight.setKey(key);
+                        Log.d(TAG, "Attempting to save flight with key: " + key);
+                        Log.d(TAG, "Flight details - From: '" + from + "', To: '" + to + 
+                            "', FlightNumber: '" + flightNumber + "'");
+                        flightsRef.child(key).setValue(flight)
+                            .addOnSuccessListener(aVoid -> {
+                                Log.d(TAG, "Flight saved successfully");
+                                Toast.makeText(this, R.string.flight_added_successfully, Toast.LENGTH_SHORT).show();
+                                finish();
+                            })
+                            .addOnFailureListener(e -> {
+                                Log.e(TAG, "Error saving flight: " + e.getMessage(), e);
+                                String errorMsg = "Error saving flight: " + e.getMessage();
+                                if (e.getMessage() != null && e.getMessage().contains("PERMISSION_DENIED")) {
+                                    errorMsg = "Permission denied. Please check Firebase database rules.";
+                                }
+                                Toast.makeText(this, errorMsg, Toast.LENGTH_LONG).show();
+                            });
+                    } else {
+                        Log.e(TAG, "Failed to generate Firebase key");
+                        Toast.makeText(this, "Error: Failed to generate flight key", Toast.LENGTH_SHORT).show();
+                    }
+                } catch (Exception e) {
+                    Log.e(TAG, "Exception while saving flight: " + e.getMessage(), e);
+                    Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                }
             }
         });
     }
 }
-

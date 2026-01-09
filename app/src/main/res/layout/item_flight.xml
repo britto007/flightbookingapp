@@ -4,10 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
-    app:cardBackgroundColor="@color/translucent_glass"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="0dp"
-    app:strokeColor="#FF5252"
+    app:cardBackgroundColor="@color/card_background"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="2dp"
+    app:strokeColor="#E74C3C"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -21,8 +21,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="AA101"
-            android:textColor="@android:color/white"
-            android:textSize="18sp"
+            android:textColor="@color/text_primary_light"
+            android:textSize="16sp"
             android:textStyle="bold" />
 
         <TextView
@@ -31,7 +31,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="New York → Los Angeles"
-            android:textColor="@android:color/white"
+            android:textColor="@color/text_primary_light"
             android:textSize="14sp" />
 
         <LinearLayout
@@ -46,7 +46,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="15 Jun, 2024"
-                android:textColor="#D9FFFFFF"
+                android:textColor="@color/text_secondary_light"
                 android:textSize="12sp" />
 
             <TextView
@@ -54,7 +54,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="08:00"
-                android:textColor="#D9FFFFFF"
+                android:textColor="@color/text_secondary_light"
                 android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>

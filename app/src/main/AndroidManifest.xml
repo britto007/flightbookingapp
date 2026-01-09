@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -15,7 +17,13 @@
             android:name=".LoginActivity"
             android:exported="false" />
         <activity
+            android:name=".UserDashboardActivity"
+            android:exported="false" />
+        <activity
             android:name=".UserHomeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MyBookingsActivity"
             android:exported="false" />
         <activity
             android:name=".AdminHomeActivity"
@@ -36,7 +44,7 @@
             android:name=".FlightSchedulesActivity"
             android:exported="false" />
         <activity
-            android:name=".StatisticsActivity"
+            android:name=".FlightSearchResultsActivity"
             android:exported="false" />
         <activity
             android:name=".ManageUsersActivity"

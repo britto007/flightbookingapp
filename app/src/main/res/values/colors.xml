@@ -2,14 +2,18 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="cta_pink">#FF4D79</color>
-    <color name="translucent_glass">#4DFFFFFF</color>
-    <color name="translucent_input">#33FFFFFF</color>
-    <color name="primary_blue">#2196F3</color>
-    <color name="background_light">#F5F5F5</color>
-    <color name="input_background">#F0F0F0</color>
-    <color name="text_primary">#212121</color>
+    <color name="cta_pink">#E74C3C</color>
+    <color name="translucent_glass">#CCFFFFFF</color>
+    <color name="translucent_input">#AAFFFFFF</color>
+    <color name="primary_blue">#3498DB</color>
+    <color name="background_light">#ECF0F1</color>
+    <color name="input_background">#BDC3C7</color>
+    <color name="text_primary">#2C3E50</color>
     <color name="nav_background">#FFFFFF</color>
-    <color name="nav_item_color">#757575</color>
-    <color name="nav_item_selected">#2196F3</color>
+    <color name="nav_item_color">#7F8C8D</color>
+    <color name="nav_item_selected">#3498DB</color>
+    <color name="card_background">#34495E</color>
+    <color name="card_background_dark">#2C3E50</color>
+    <color name="text_primary_light">#FFFFFF</color>
+    <color name="text_secondary_light">#E0E0E0</color>
 </resources>

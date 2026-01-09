@@ -13,6 +13,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,12 +26,17 @@ public class DeleteFlightActivity extends AppCompatActivity {
 
     private List<FlightItem> flightList = new ArrayList<>();
     private FlightAdapter adapter;
+    private DatabaseReference flightsRef;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_delete_flight);
+
+        // Initialize Firebase with explicit database URL
+        FirebaseDatabase database = FirebaseDatabase.getInstance("https://flight007009-default-rtdb.firebaseio.com/");
+        flightsRef = database.getReference("flights");
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.delete_flight_root), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -36,6 +46,7 @@ public class DeleteFlightActivity extends AppCompatActivity {
 
         setupBackButton();
         setupFlightList();
+        loadFlightsFromFirebase();
     }
 
     private void setupBackButton() {
@@ -43,17 +54,44 @@ public class DeleteFlightActivity extends AppCompatActivity {
     }
 
     private void setupFlightList() {
-
-        flightList.add(new FlightItem("AA101", "New York, USA", "Los Angeles, USA", "15 Jun, 2024", "08:00"));
-        flightList.add(new FlightItem("DL205", "London, UK", "Paris, France", "16 Jun, 2024", "14:30"));
-        flightList.add(new FlightItem("UA310", "Tokyo, Japan", "Singapore", "17 Jun, 2024", "10:15"));
-        flightList.add(new FlightItem("BA450", "Dubai, UAE", "Mumbai, India", "18 Jun, 2024", "22:00"));
-        flightList.add(new FlightItem("QF520", "Sydney, Australia", "Melbourne, Australia", "19 Jun, 2024", "06:45"));
-
         RecyclerView recyclerView = findViewById(R.id.recycler_flights);
         adapter = new FlightAdapter(flightList, this::showDeleteDialog);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
+    }
+
+    private void loadFlightsFromFirebase() {
+        flightsRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot dataSnapshot) {
+                flightList.clear();
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                    FlightItem flight = snapshot.getValue(FlightItem.class);
+                    if (flight != null) {
+                        flight.setKey(snapshot.getKey());
+                        flightList.add(flight);
+                    }
+                }
+                adapter.notifyDataSetChanged();
+                // Show count of loaded flights
+                if (flightList.size() > 0) {
+                    Toast.makeText(DeleteFlightActivity.this, 
+                        "Loaded " + flightList.size() + " flight(s) from database", 
+                        Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(DeleteFlightActivity.this, 
+                        "No flights found in database", 
+                        Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onCancelled(DatabaseError databaseError) {
+                Toast.makeText(DeleteFlightActivity.this, 
+                    "Error loading flights: " + databaseError.getMessage(), 
+                    Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void showDeleteDialog(FlightItem flight) {
@@ -61,12 +99,17 @@ public class DeleteFlightActivity extends AppCompatActivity {
             .setTitle(R.string.delete_flight)
             .setMessage(getString(R.string.confirm_delete_flight, flight.getFlightNumber()))
             .setPositiveButton(R.string.delete, (dialog, which) -> {
-                flightList.remove(flight);
-                adapter.notifyDataSetChanged();
-                Toast.makeText(this, R.string.flight_deleted_successfully, Toast.LENGTH_SHORT).show();
+                if (flight.getKey() != null) {
+                    flightsRef.child(flight.getKey()).removeValue()
+                        .addOnSuccessListener(aVoid -> {
+                            Toast.makeText(this, R.string.flight_deleted_successfully, Toast.LENGTH_SHORT).show();
+                        })
+                        .addOnFailureListener(e -> {
+                            Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                        });
+                }
             })
             .setNegativeButton(R.string.cancel, null)
             .show();
     }
 }
-

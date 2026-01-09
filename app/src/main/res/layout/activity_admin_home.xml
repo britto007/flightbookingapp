@@ -78,7 +78,7 @@
                 android:layout_marginTop="8dp"
                 android:text="@string/admin_welcome"
                 android:textColor="@android:color/white"
-                android:textSize="24sp"
+                android:textSize="22sp"
                 android:textStyle="bold" />
 
 
@@ -102,11 +102,11 @@
                         android:layout_weight="1"
                         android:layout_marginEnd="8dp"
                         android:foreground="?attr/selectableItemBackground"
-                        app:cardBackgroundColor="@color/translucent_glass"
-                        app:cardCornerRadius="20dp"
-                        app:cardElevation="0dp"
+                        app:cardBackgroundColor="@color/card_background"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="4dp"
                         app:strokeColor="@color/cta_pink"
-                        app:strokeWidth="1dp">
+                        app:strokeWidth="2dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -126,7 +126,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="12dp"
                                 android:text="@string/add_flight"
-                                android:textColor="@android:color/white"
+                                android:textColor="@color/text_primary_light"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
 
@@ -135,7 +135,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:text="@string/add_flight_desc"
-                                android:textColor="@android:color/white"
+                                android:textColor="@color/text_secondary_light"
                                 android:textSize="12sp"
                                 android:gravity="center" />
                         </LinearLayout>
@@ -148,11 +148,11 @@
                         android:layout_weight="1"
                         android:layout_marginStart="8dp"
                         android:foreground="?attr/selectableItemBackground"
-                        app:cardBackgroundColor="@color/translucent_glass"
-                        app:cardCornerRadius="20dp"
-                        app:cardElevation="0dp"
-                        app:strokeColor="#FF5252"
-                        app:strokeWidth="1dp">
+                        app:cardBackgroundColor="@color/card_background"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="4dp"
+                        app:strokeColor="#E74C3C"
+                        app:strokeWidth="2dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -172,7 +172,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="12dp"
                                 android:text="@string/delete_flight"
-                                android:textColor="@android:color/white"
+                                android:textColor="@color/text_primary_light"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
 
@@ -181,7 +181,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:text="@string/delete_flight_desc"
-                                android:textColor="@android:color/white"
+                                android:textColor="@color/text_secondary_light"
                                 android:textSize="12sp"
                                 android:gravity="center" />
                         </LinearLayout>
@@ -189,24 +189,17 @@
                 </LinearLayout>
 
 
-                <LinearLayout
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_view_bookings"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="12dp">
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/card_view_bookings"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginEnd="8dp"
-                        android:foreground="?attr/selectableItemBackground"
-                        app:cardBackgroundColor="@color/translucent_glass"
-                        app:cardCornerRadius="20dp"
-                        app:cardElevation="0dp"
-                        app:strokeColor="#5DE1C0"
-                        app:strokeWidth="1dp">
+                    android:layout_marginBottom="12dp"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="@color/card_background"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:strokeColor="#3498DB"
+                    app:strokeWidth="2dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -226,7 +219,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="12dp"
                                 android:text="@string/view_bookings"
-                                android:textColor="@android:color/white"
+                                android:textColor="@color/text_primary_light"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
 
@@ -235,116 +228,22 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:text="@string/view_bookings_desc"
-                                android:textColor="@android:color/white"
+                                android:textColor="@color/text_secondary_light"
                                 android:textSize="12sp"
                                 android:gravity="center" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/card_manage_passengers"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="8dp"
-                        android:foreground="?attr/selectableItemBackground"
-                        app:cardBackgroundColor="@color/translucent_glass"
-                        app:cardCornerRadius="20dp"
-                        app:cardElevation="0dp"
-                        app:strokeColor="#FFA726"
-                        app:strokeWidth="1dp">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:padding="20dp"
-                            android:gravity="center">
-
-                            <ImageView
-                                android:layout_width="48dp"
-                                android:layout_height="48dp"
-                                android:src="@drawable/ic_manage_passengers"
-                                app:tint="#FFA726" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="12dp"
-                                android:text="@string/manage_passengers"
-                                android:textColor="@android:color/white"
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:text="@string/manage_passengers_desc"
-                                android:textColor="@android:color/white"
-                                android:textSize="12sp"
-                                android:gravity="center" />
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-                </LinearLayout>
-
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/card_flight_schedules"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:foreground="?attr/selectableItemBackground"
-                    app:cardBackgroundColor="@color/translucent_glass"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="0dp"
-                    app:strokeColor="#42A5F5"
-                    app:strokeWidth="1dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="20dp"
-                        android:gravity="center">
-
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/ic_schedule"
-                            app:tint="#42A5F5" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:text="@string/flight_schedules"
-                            android:textColor="@android:color/white"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/flight_schedules_desc"
-                            android:textColor="@android:color/white"
-                            android:textSize="12sp"
-                            android:gravity="center" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/card_manage_users"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:foreground="?attr/selectableItemBackground"
-                    app:cardBackgroundColor="@color/translucent_glass"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="0dp"
-                    app:strokeColor="#26A69A"
-                    app:strokeWidth="1dp">
+                    app:cardBackgroundColor="@color/card_background"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:strokeColor="#16A085"
+                    app:strokeWidth="2dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -364,7 +263,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="12dp"
                             android:text="@string/manage_users"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/text_primary_light"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
@@ -373,7 +272,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="@string/manage_users_desc"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/text_secondary_light"
                             android:textSize="12sp"
                             android:gravity="center" />
                     </LinearLayout>

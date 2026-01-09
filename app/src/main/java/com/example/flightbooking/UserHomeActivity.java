@@ -34,6 +34,7 @@ public class UserHomeActivity extends AppCompatActivity {
     private Calendar departureCalendar = Calendar.getInstance();
     private Calendar returnCalendar = Calendar.getInstance();
     private SimpleDateFormat dateFormat = new SimpleDateFormat("d MMM, yyyy", Locale.getDefault());
+    private String username;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,20 +53,22 @@ public class UserHomeActivity extends AppCompatActivity {
             }
 
             // username jeta dibo, profile e oita show korbe
-            String username = getIntent().getStringExtra("username");
-            if (username != null && !username.isEmpty()) {
-                TextView userNameText = findViewById(R.id.tv_user_name);
-                if (userNameText != null) {
-                    userNameText.setText(username);
-                }
+            username = getIntent().getStringExtra("username");
+            if (username == null || username.isEmpty()) {
+                username = "Guest";
+            }
+            TextView userNameText = findViewById(R.id.tv_user_name);
+            if (userNameText != null) {
+                userNameText.setText(username);
             }
 
 
             View backButton = findViewById(R.id.btn_back);
             if (backButton != null) {
                 backButton.setOnClickListener(v -> {
-                    Intent intent = new Intent(UserHomeActivity.this, LoginActivity.class);
-                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    // Go back to user dashboard instead of login
+                    Intent intent = new Intent(UserHomeActivity.this, UserDashboardActivity.class);
+                    intent.putExtra("username", username);
                     startActivity(intent);
                     finish();
                 });
@@ -220,15 +223,35 @@ public class UserHomeActivity extends AppCompatActivity {
         searchButton.setOnClickListener(v -> {
             AutoCompleteTextView fromField = findViewById(R.id.et_from);
             AutoCompleteTextView toField = findViewById(R.id.et_to);
+            TextInputEditText departureDateField = findViewById(R.id.et_departure_date);
+            Spinner classSpinner = findViewById(R.id.spinner_class);
             
             String from = fromField != null && fromField.getText() != null ? fromField.getText().toString().trim() : "";
             String to = toField != null && toField.getText() != null ? toField.getText().toString().trim() : "";
+            String date = departureDateField != null && departureDateField.getText() != null ? 
+                departureDateField.getText().toString().trim() : "";
+            String flightClass = classSpinner != null && classSpinner.getSelectedItem() != null ? 
+                classSpinner.getSelectedItem().toString() : "";
             
             if (from.isEmpty() || to.isEmpty()) {
                 Toast.makeText(this, R.string.please_fill_all_fields, Toast.LENGTH_SHORT).show();
             } else {
-                Toast.makeText(this, R.string.searching_flights, Toast.LENGTH_SHORT).show();
-                // search result kora baki
+                // Get username for booking
+                String username = getIntent().getStringExtra("username");
+                if (username == null || username.isEmpty()) {
+                    username = "Guest";
+                }
+                
+                // Start search results activity
+                Intent intent = new Intent(this, FlightSearchResultsActivity.class);
+                intent.putExtra("from", from);
+                intent.putExtra("to", to);
+                intent.putExtra("date", date);
+                intent.putExtra("class", flightClass);
+                intent.putExtra("passengerName", username);
+                intent.putExtra("adultCount", adultCount);
+                intent.putExtra("childCount", childCount);
+                startActivity(intent);
             }
         });
     }

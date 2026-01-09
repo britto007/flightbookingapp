@@ -74,22 +74,11 @@ public class AdminHomeActivity extends AppCompatActivity {
 
 
         findViewById(R.id.card_view_bookings).setOnClickListener(v -> {
-            Toast.makeText(this, "View Bookings button pressed", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(AdminHomeActivity.this, ViewBookingsActivity.class));
         });
-
-
-        findViewById(R.id.card_manage_passengers).setOnClickListener(v -> {
-            Toast.makeText(this, "Manage Passengers button pressed", Toast.LENGTH_SHORT).show();
-        });
-
-
-        findViewById(R.id.card_flight_schedules).setOnClickListener(v -> {
-            startActivity(new Intent(AdminHomeActivity.this, FlightSchedulesActivity.class));
-        });
-
 
         findViewById(R.id.card_manage_users).setOnClickListener(v -> {
-            Toast.makeText(this, "Manage Users button pressed", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(AdminHomeActivity.this, ManageUsersActivity.class));
         });
     }
 }
