@@ -102,10 +102,26 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onDataChange(DataSnapshot dataSnapshot) {
                 if (dataSnapshot.exists()) {
-                    // User exists, proceed with login
-                    proceedToUserDashboard(username);
+                    // User exists, verify password
+                    boolean passwordMatches = false;
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                        UserItem user = snapshot.getValue(UserItem.class);
+                        if (user != null && user.getPassword() != null && user.getPassword().equals(password)) {
+                            // Username and password match - login successful
+                            passwordMatches = true;
+                            Toast.makeText(LoginActivity.this, "Login successful!", Toast.LENGTH_SHORT).show();
+                            proceedToUserDashboard(username);
+                            return;
+                        }
+                    }
+                    // Username exists but password doesn't match - show error
+                    if (!passwordMatches) {
+                        Toast.makeText(LoginActivity.this, 
+                            "Incorrect password. Please try again.", 
+                            Toast.LENGTH_SHORT).show();
+                    }
                 } else {
-                    // New user, create account
+                    // Username doesn't exist - create new account
                     createNewUser(username, password);
                 }
             }
